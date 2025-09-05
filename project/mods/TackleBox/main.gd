@@ -87,6 +87,14 @@ func set_mod_config(mod_id: String, new_config: Dictionary) -> int:
 	return OK
 
 
+## Retrieve the config file path for the given mod ID
+## Returns empty string if the config file doesn't exist yet
+func get_mod_config_path(mod_id: String) -> String:
+	var config_file_path := configs_directory.plus_file(mod_id + ".json")
+	var exists: bool = _file.exists(config_file_path)
+	return config_file_path if exists else ""
+
+
 func _get_gdweave_dir() -> String:
 	var game_directory := OS.get_executable_path().get_base_dir()
 	var default_directory := game_directory.plus_file("GDWeave")
